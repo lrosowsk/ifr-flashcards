@@ -10,7 +10,9 @@
 
 Cards that are due come first, then new ones. Pick a chapter to focus on, or browse and search every card. Progress is saved in your browser.
 
-Keyboard: `Space` show answer (and Good) · `1` Again · `2` Good · `3` Easy
+Use **Back** to return to a card you just rated (and change your rating) and **Next** to skip one.
+
+Keyboard: `←` `→` back and next · `Space` show answer (and Good) · `1` Again · `2` Good · `3` Easy
 
 ## Chapters
 

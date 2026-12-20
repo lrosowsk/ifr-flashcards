@@ -18,7 +18,9 @@ select{font-size:16px;background:var(--bg);border:1px solid var(--line);border-r
 button{background:none;border:1px solid var(--line);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--mute)}
 button:focus-visible,select:focus-visible,input:focus-visible,#card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.count{color:var(--mute);font-size:15px;margin-bottom:10px}
+.count{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-bottom:10px}
+.nav{display:flex;gap:6px}.nav button{padding:6px 12px;color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
 #card{min-height:300px;border:1px solid var(--line);border-radius:8px;padding:28px 24px;cursor:pointer}
 .ch{color:var(--mute);font-size:14px;margin:0 0 14px}
 .q{font-size:22px;line-height:1.35;font-weight:500;margin:0}
@@ -46,7 +48,7 @@ footer{margin-top:40px;font-size:13px;color:var(--mute)}
  <h1>IFR flashcards</h1>
  <select id="deck" aria-label="Chapter"></select>
 </div>
-<div class="count" id="count"></div>
+<div class="count"><span id="count"></span><span class="nav"><button id="back" aria-label="Previous card">← Back</button><button id="fwd" aria-label="Next card">Next →</button></span></div>
 <div id="card" tabindex="0" role="button" aria-label="Flashcard"></div>
 <button id="show">Show answer</button>
 <div class="btns" id="rate" hidden>
@@ -63,7 +65,7 @@ footer{margin-top:40px;font-size:13px;color:var(--mute)}
  <input id="search" type="search" placeholder="Search" aria-label="Search cards">
  <div id="list"></div>
 </div>
-<footer>Space shows the answer · 1 again · 2 good · 3 easy. Progress is saved in this browser. Based on the FAA regulations, AIM and ACS, organized with help from the IFR Quick-Review guide (PilotsCafe, Nov 2026). Confirm against current FAA sources.</footer>
+<footer>← → back and next · Space shows the answer · 1 again · 2 good · 3 easy. Progress is saved in this browser. Based on the FAA regulations, AIM and ACS, organized with help from the IFR Quick-Review guide (PilotsCafe, Nov 2026). Confirm against current FAA sources.</footer>
 </main>
 
 <script type="text/plain" id="cards">
@@ -463,7 +465,8 @@ try{sr=JSON.parse(localStorage.getItem(KEY)||'null')||{};
  if(old&&!Object.keys(sr).length){for(const id in old)sr[id]=old[id]==='k'?{ivl:2,ease:2.5,due:Date.now()+2*DAY}:{ivl:0,ease:2.3,due:Date.now()}}
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sr))}catch(e){}};
-let st={deck:ALL,shown:false,browse:false};
+// back: cards already seen, newest last. fwd: cards stepped back over; the top one is on screen, its rating undone.
+let st={deck:ALL,shown:false,browse:false,back:[],fwd:[],skip:[]};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>s.split(' ~ ').map(p=>'<p>'+esc(p)+'</p>').join('');
 const $=id=>document.getElementById(id);
@@ -480,7 +483,11 @@ function next(c,r){
 const span=ms=>{const m=ms/MIN;if(m<60)return Math.max(1,Math.round(m))+' min';const d=ms/DAY;if(d<30)return Math.round(d)+(Math.round(d)===1?' day':' days');if(d<365)return Math.round(d/30)+' mo';return (d/365).toFixed(1)+' yr'};
 
 function current(){
- const now=Date.now(),p=pool();
+ if(st.fwd.length)return cards.find(c=>c.id===st.fwd[st.fwd.length-1].id)||null;
+ return pick(st.skip)||pick([]);
+}
+function pick(skip){
+ const now=Date.now(),p=pool().filter(c=>!skip.includes(c.id));
  const due=p.filter(c=>sr[c.id]&&sr[c.id].due<=now).sort((a,b)=>sr[a.id].due-sr[b.id].due);
  if(due.length)return due[0];
  const fresh=p.find(c=>!sr[c.id]);if(fresh)return fresh;
@@ -503,10 +510,24 @@ function draw(){
   $('show').hidden=st.shown;$('rate').hidden=!st.shown;
   if(st.shown)[1,2,3].forEach(r=>$('i'+r).textContent=span(next(c,r).due-now));
  }
+ $('back').disabled=!st.back.length;$('fwd').disabled=!c&&!st.fwd.length;
  $('browse').hidden=!st.browse;$('tog').textContent=st.browse?'Hide cards':'All cards';
  if(st.browse)list();
 }
-function rate(r){const c=current();if(!c||!st.shown)return;sr[c.id]=next(c,r);save();st.shown=false;draw()}
+const setSr=(id,v)=>{if(v)sr[id]=v;else delete sr[id]};
+const log=e=>{st.back.push(e);if(st.back.length>300)st.back.shift()};
+function rate(r){const c=current();if(!c||!st.shown)return;
+ if(st.fwd.length)st.fwd.pop();
+ const before=sr[c.id];sr[c.id]=next(c,r);log({id:c.id,before,after:sr[c.id]});
+ st.skip=st.skip.filter(i=>i!==c.id);save();st.shown=false;draw()}
+function goBack(){const e=st.back.pop();if(!e)return;
+ if(e.skip)st.skip=st.skip.filter(i=>i!==e.id);else setSr(e.id,e.before);
+ st.fwd.push(e);save();st.shown=!e.skip;draw()}
+function goFwd(){
+ if(st.fwd.length){const e=st.fwd.pop();if(e.skip)st.skip.push(e.id);else setSr(e.id,e.after);log(e)}
+ else{const c=current();if(!c)return;log({id:c.id,skip:true});st.skip.push(c.id)}
+ save();st.shown=false;draw()}
+function redoAll(){while(st.fwd.length){const e=st.fwd.pop();if(!e.skip)setSr(e.id,e.after);log(e)}save()}
 function reveal(){if(current()){st.shown=true;draw()}}
 function list(){
  const q=$('search').value.trim().toLowerCase();
@@ -514,7 +535,8 @@ function list(){
  $('list').innerHTML=hit.map(c=>{const s=sr[c.id];return `<div class="it"><b>${esc(c.q)}</b>${fmt(c.a)}<span>${esc(c.deck)}${s?' · next in '+(s.due>Date.now()?span(s.due-Date.now()):'now'):''}</span></div>`}).join('')||'<p class="done">No cards match.</p>';
 }
 
-$('deck').onchange=e=>{st.deck=e.target.value;st.shown=false;draw()};
+$('deck').onchange=e=>{redoAll();st.deck=e.target.value;st.skip=[];st.shown=false;draw()};
+$('back').onclick=goBack;$('fwd').onclick=goFwd;
 $('card').onclick=()=>{if(!window.getSelection().toString()&&!st.shown)reveal()};
 $('show').onclick=reveal;
 [1,2,3].forEach(r=>$('r'+r).onclick=()=>rate(r));
@@ -522,17 +544,18 @@ $('tog').onclick=()=>{st.browse=!st.browse;draw()};
 $('search').addEventListener('input',list);
 $('reset').onclick=()=>{$('resetq').hidden=false};
 $('resetn').onclick=()=>{$('resetq').hidden=true};
-$('resety').onclick=()=>{pool().forEach(c=>delete sr[c.id]);save();$('resetq').hidden=true;st.shown=false;draw()};
+$('resety').onclick=()=>{st.back=[];st.fwd=[];st.skip=[];pool().forEach(c=>delete sr[c.id]);save();$('resetq').hidden=true;st.shown=false;draw()};
 document.addEventListener('keydown',e=>{
  if(e.target.matches('input,select'))return;
  if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();st.shown?rate(2):reveal()}
- else if(st.shown&&'123'.includes(e.key)&&e.key)rate(+e.key);
+ else if(e.key==='ArrowLeft')goBack();else if(e.key==='ArrowRight')goFwd();
+ else if(st.shown&&'123'.includes(e.key))rate(+e.key);
 });
 setInterval(()=>{if(!st.shown)draw()},30e3);
 addEventListener('claude:export',e=>e.detail.setRows('#list',cards.map(c=>({Chapter:c.deck,Question:c.q,Answer:c.a.split(' ~ ').join('; ')}))));
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>st);
-const start=d=>{if(d&&chapters.includes(d.deck))Object.assign(st,d);draw()};
+const start=d=>{if(d&&chapters.includes(d.deck)&&Array.isArray(d.back))Object.assign(st,d);draw()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
