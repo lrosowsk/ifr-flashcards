@@ -4,124 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IFR flashcards</title>
-<meta name="claude:search" content="A study deck of 359 instrument rating flashcards for the FAA IFR written knowledge test and the instrument checkride oral. Flip a card to see the answer, mark it known or still learning, filter by chapter, shuffle, and search every card in a list below. Styled like an approach chart: white paper, black rules and magenta accents.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A plain spaced-repetition flashcard deck of 359 instrument rating cards for the FAA IFR knowledge test and checkride oral. Reveal the answer, rate it again, good or easy, and missed cards come back sooner while known ones are spaced further out. Filter by chapter and search every card.">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#111418,#e9eef3);--mute:light-dark(#545b63,#9aa5b0);
---rule:light-dark(#111418,#c9d2da);--soft:light-dark(#e6e8eb,#26303a);--card:light-dark(#ffffff,#151c23);
---mag:light-dark(#c4127c,#ff5cb4);--blue:light-dark(#1f5fd1,#73a9ff);--tint:light-dark(#fbeef6,#2a1724)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#777,#888);--line:light-dark(#e4e4e4,#2a2a2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}
-h2{font-size:clamp(28px,3.4vw,38px)}
-header.band{border-bottom:3px solid var(--rule);padding-bottom:18px}
-header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
-button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 16px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#decks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-#decks button{font-weight:500;padding:6px 12px;border-color:var(--soft)}
-#decks button small{color:var(--mute);margin-left:6px;font-size:13px}
-#decks button[aria-pressed=true] small{color:inherit;opacity:.75}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:3px double var(--rule);border-radius:4px;display:flex;flex-direction:column;min-height:clamp(340px,52vh,520px);cursor:pointer;user-select:text}
-.strip{display:grid;grid-template-columns:minmax(0,1fr) auto auto;border-bottom:1.5px solid var(--rule);font-size:14px}
-.strip span{padding:8px 12px;border-left:1.5px solid var(--rule)}
-.strip span:first-child{border-left:0;font-weight:600}
-.face{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vw,44px)}
-.q{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0}
-.flipped .q{font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--soft)}
-.a{font-size:clamp(17px,2vw,20px);line-height:1.5}
-.a p{margin:0 0 .5em;padding-left:14px;border-left:3px solid var(--mag)}
-.hint{padding:10px 14px;font-size:14px;color:var(--mute);border-top:1.5px solid var(--soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.kn{color:var(--blue);font-weight:600}.ln{color:var(--mag);font-weight:600}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ctl .grow{flex:1}
-#again{border-color:var(--mag);color:var(--mag)}
-#got{background:var(--blue);border-color:var(--blue);color:#fff}
-aside{border-top:3px solid var(--rule);padding-top:12px}
-aside h3{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 8px}
-.big{font:700 48px/1 "Barlow Condensed",sans-serif}
-.big small{font-size:20px;color:var(--mute);font-weight:600}
-.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:10px 0 4px}
-.bar i{display:block;height:100%;background:var(--blue)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
-.seg button{padding:6px 8px;font-size:15px}
-aside .row{display:flex;gap:6px;flex-wrap:wrap}
-aside .row button{flex:1;font-size:15px}
-aside p{font-size:14px;color:var(--mute);margin:10px 0 0}
-kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--soft);border-bottom-width:2px;border-radius:4px;padding:0 5px}
-#browse-band{background:var(--tint);border-top:3px solid var(--rule)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
-.tools input{font:16px Barlow,sans-serif;flex:1 1 240px;min-height:44px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
-#copied{color:var(--mute);font-size:14px}
-#browse h3{font:700 24px "Barlow Condensed",sans-serif;margin:26px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--rule)}
-.it{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;padding:10px 0;border-bottom:1px solid var(--soft)}
-.it b{font-weight:600}
-.it div p{margin:0 0 .3em}
-.it .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:6px;vertical-align:2px}
-@media(max-width:640px){.it{grid-template-columns:minmax(0,1fr)}}
-footer{font-size:14px;color:var(--mute)}
-@media(prefers-reduced-motion:no-preference){.face{animation:f .18s ease-out}@keyframes f{from{opacity:.3}}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+h1{font-size:17px;font-weight:600;margin:0}
+select,button,input{font:inherit;color:inherit}
+select{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+button{background:none;border:1px solid var(--line);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,select:focus-visible,input:focus-visible,#card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.count{color:var(--mute);font-size:15px;margin-bottom:10px}
+#card{min-height:300px;border:1px solid var(--line);border-radius:8px;padding:28px 24px;cursor:pointer}
+.ch{color:var(--mute);font-size:14px;margin:0 0 14px}
+.q{font-size:22px;line-height:1.35;font-weight:500;margin:0}
+.a{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.a p{margin:0 0 .45em}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.btns button{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.btns small{color:var(--mute);font-size:13px}
+#show{width:100%;margin-top:14px}
+.done{color:var(--mute)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:40px;font-size:15px}
+.links button{border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+#browse{margin-top:20px}
+#search{width:100%;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);margin-bottom:8px}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:500;display:block}
+.it p{margin:2px 0;color:var(--mute);font-size:15px}
+.it span{font-size:13px;color:var(--mute)}
+footer{margin-top:40px;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-<h1>IFR flashcards</h1>
-<p>359 cards for the instrument written and the checkride oral, built from the IFR Quick-Review study guide (edition 5.0.0, Nov 2026). Flip, then mark each card known or still learning; your marks stay in this browser.</p>
-</div></header>
-
-<main class="band"><div class="wrap">
-<div id="decks" role="group" aria-label="Chapters"></div>
-<div class="stage">
- <div>
-  <div id="card" class="card" tabindex="0" role="button" aria-label="Flashcard, press to flip"></div>
-  <div class="ctl">
-   <button id="prev" aria-label="Previous card">← Prev</button>
-   <button id="again">Still learning</button>
-   <button id="got" class="grow">Got it</button>
-   <button id="next" aria-label="Next card">Next →</button>
-  </div>
- </div>
- <aside>
-  <h3 id="dname">All chapters</h3>
-  <div class="big" id="pct">0%</div>
-  <div class="bar"><i id="pbar" style="width:0"></i></div>
-  <div id="ptxt" style="font-size:14px;color:var(--mute)"></div>
-  <div class="seg" role="group" aria-label="Which cards">
-   <button id="m-all">All cards</button>
-   <button id="m-learn">Not yet known</button>
-  </div>
-  <div class="row">
-   <button id="shuffle" aria-pressed="false">Shuffle</button>
-   <button id="reset">Reset marks</button>
-  </div>
-  <p><kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>1</kbd> still learning · <kbd>2</kbd> got it</p>
-  <p id="resetq" hidden>Clear every mark in this chapter? <button id="resety" style="min-height:36px;padding:2px 10px;font-size:14px">Clear</button> <button id="resetn" style="min-height:36px;padding:2px 10px;font-size:14px">Keep</button></p>
- </aside>
+<main>
+<div class="top">
+ <h1>IFR flashcards</h1>
+ <select id="deck" aria-label="Chapter"></select>
 </div>
-</div></main>
-
-<section class="band" id="browse-band"><div class="wrap">
-<h2>Every card</h2>
-<div class="tools">
- <input id="search" type="search" placeholder="Search questions and answers, e.g. MOCA, RAIM, 1-2-3" aria-label="Search cards">
- <button id="copy">Copy for Anki</button>
- <span id="copied" aria-live="polite"></span>
+<div class="count" id="count"></div>
+<div id="card" tabindex="0" role="button" aria-label="Flashcard"></div>
+<button id="show">Show answer</button>
+<div class="btns" id="rate" hidden>
+ <button id="r1">Again<small id="i1"></small></button>
+ <button id="r2">Good<small id="i2"></small></button>
+ <button id="r3">Easy<small id="i3"></small></button>
 </div>
-<div id="browse"></div>
-</div></section>
-
-<footer class="band"><div class="wrap">Study aid summarizing the IFR Quick-Review guide by Amir Fleminger (PilotsCafe.com). Regulations change: confirm against the current FAR/AIM, ACS and your instructor before the test.</div></footer>
+<div class="links">
+ <button id="tog">All cards</button>
+ <button id="reset">Reset progress</button>
+ <span id="resetq" hidden>Reset this chapter? <button id="resety">Yes</button> <button id="resetn">No</button></span>
+</div>
+<div id="browse" hidden>
+ <input id="search" type="search" placeholder="Search" aria-label="Search cards">
+ <div id="list"></div>
+</div>
+<footer>Space shows the answer · 1 again · 2 good · 3 easy. Progress is saved in this browser. Based on the FAA regulations, AIM and ACS, organized with help from the IFR Quick-Review guide (PilotsCafe, Nov 2026). Confirm against current FAA sources.</footer>
+</main>
 
 <script type="text/plain" id="cards">
 ## Pilot
@@ -510,82 +453,86 @@ You get "cleared as filed" at a towered field. What altitude do you climb to? ::
 {
 const raw=document.getElementById('cards').textContent;
 const hash=s=>{let x=5381;for(const ch of s)x=((x*33)^ch.charCodeAt(0))>>>0;return x.toString(36)};
-const cards=[];let deck='';
-for(const line of raw.split('\n')){const t=line.trim();if(!t)continue;if(t.startsWith('## ')){deck=t.slice(3);continue}const k=t.indexOf(' :: ');if(k<0)continue;const q=t.slice(0,k);cards.push({deck,q,a:t.slice(k+4),id:hash(q)})}
-const deckNames=['All chapters',...new Set(cards.map(c=>c.deck))];
-const KEY='ifr-fc-marks';
-let marks={};try{marks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){}};
-let st={deck:'All chapters',i:0,flip:false,mode:'all',shuffle:false,seed:7};
+const cards=[];let ch='';
+for(const line of raw.split('\n')){const t=line.trim();if(!t)continue;if(t.startsWith('## ')){ch=t.slice(3);continue}const k=t.indexOf(' :: ');if(k<0)continue;const q=t.slice(0,k);cards.push({deck:ch,q,a:t.slice(k+4),id:hash(q)})}
+const ALL='All chapters',chapters=[ALL,...new Set(cards.map(c=>c.deck))];
+const MIN=60e3,DAY=864e5,KEY='ifr-sr-v1';
+let sr={};
+try{sr=JSON.parse(localStorage.getItem(KEY)||'null')||{};
+ const old=JSON.parse(localStorage.getItem('ifr-fc-marks')||'null');
+ if(old&&!Object.keys(sr).length){for(const id in old)sr[id]=old[id]==='k'?{ivl:2,ease:2.5,due:Date.now()+2*DAY}:{ivl:0,ease:2.3,due:Date.now()}}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sr))}catch(e){}};
+let st={deck:ALL,shown:false,browse:false};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>s.split(' ~ ').map(p=>'<p>'+esc(p)+'</p>').join('');
 const $=id=>document.getElementById(id);
-const inDeck=()=>cards.filter(c=>st.deck==='All chapters'||c.deck===st.deck);
-function shuf(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function list(){let l=inDeck();if(st.mode==='learn')l=l.filter(c=>marks[c.id]!=='k');return st.shuffle?shuf(l,st.seed):l}
+const pool=()=>cards.filter(c=>st.deck===ALL||c.deck===st.deck);
 
-function drawDecks(){
- $('decks').innerHTML=deckNames.map(d=>{const n=d==='All chapters'?cards.length:cards.filter(c=>c.deck===d).length;return `<button data-d="${esc(d)}" aria-pressed="${d===st.deck}">${esc(d)}<small>${n}</small></button>`}).join('');
+// next state for a rating: 1 again, 2 good, 3 easy
+function next(c,r){
+ const s=sr[c.id]||{ivl:0,ease:2.5,due:0};let {ivl,ease}=s,due;
+ if(r===1){ease=Math.max(1.3,ease-0.2);ivl=0;due=Date.now()+(s.ivl?10:1)*MIN}
+ else if(ivl===0){ivl=r===3?4:1;if(r===3)ease+=0.15;due=Date.now()+ivl*DAY}
+ else{ivl=r===3?Math.round(ivl*ease*1.3):Math.max(ivl+1,Math.round(ivl*ease));if(r===3)ease+=0.15;due=Date.now()+ivl*DAY}
+ return {ivl,ease,due};
 }
+const span=ms=>{const m=ms/MIN;if(m<60)return Math.max(1,Math.round(m))+' min';const d=ms/DAY;if(d<30)return Math.round(d)+(Math.round(d)===1?' day':' days');if(d<365)return Math.round(d/30)+' mo';return (d/365).toFixed(1)+' yr'};
+
+function current(){
+ const now=Date.now(),p=pool();
+ const due=p.filter(c=>sr[c.id]&&sr[c.id].due<=now).sort((a,b)=>sr[a.id].due-sr[b.id].due);
+ if(due.length)return due[0];
+ const fresh=p.find(c=>!sr[c.id]);if(fresh)return fresh;
+ const soon=p.filter(c=>sr[c.id]&&sr[c.id].ivl===0&&sr[c.id].due-now<20*MIN).sort((a,b)=>sr[a.id].due-sr[b.id].due);
+ return soon[0]||null;
+}
+
 function draw(){
- drawDecks();
- const l=list();
- if(st.i>=l.length)st.i=Math.max(0,l.length-1);
- const c=l[st.i];const el=$('card');
- if(!c){el.className='card';el.innerHTML=`<div class="strip"><span>${esc(st.deck)}</span><span>0 left</span><span>Done</span></div><div class="face"><p class="q">Every card here is marked known.</p><p style="color:var(--mute)">Switch to “All cards” to review them, or pick another chapter.</p></div>`}
- else{
-  const m=marks[c.id];
-  const tag=m==='k'?'<span class="kn">Known</span>':m==='l'?'<span class="ln">Learning</span>':'<span>New</span>';
-  el.className='card'+(st.flip?' flipped':'');
-  el.innerHTML=`<div class="strip"><span>${esc(c.deck)}</span><span>${st.i+1} of ${l.length}</span>${tag}</div><div class="face"><p class="q">${esc(c.q)}</p>${st.flip?'<div class="a">'+fmt(c.a)+'</div>':''}</div><div class="hint"><span>${st.flip?'Answer':'Question'}</span><span>${st.flip?'Mark it below':'Tap or press space to flip'}</span></div>`;
+ $('deck').innerHTML=chapters.map(d=>`<option${d===st.deck?' selected':''}>${esc(d)}</option>`).join('');
+ const now=Date.now(),p=pool();
+ const due=p.filter(c=>sr[c.id]&&sr[c.id].due<=now).length,fresh=p.filter(c=>!sr[c.id]).length;
+ $('count').textContent=`${due} due · ${fresh} new · ${p.length-fresh} learned`;
+ const c=current();
+ if(!c){
+  const nx=p.filter(c=>sr[c.id]).map(c=>sr[c.id].due).sort((a,b)=>a-b)[0];
+  $('card').innerHTML=`<p class="q">Nothing due.</p><p class="done">${nx?'Next review in '+span(nx-now)+'.':''} Pick another chapter, or come back later.</p>`;
+  $('show').hidden=true;$('rate').hidden=true;
+ }else{
+  $('card').innerHTML=`<p class="ch">${esc(c.deck)}</p><p class="q">${esc(c.q)}</p>`+(st.shown?`<div class="a">${fmt(c.a)}</div>`:'');
+  $('show').hidden=st.shown;$('rate').hidden=!st.shown;
+  if(st.shown)[1,2,3].forEach(r=>$('i'+r).textContent=span(next(c,r).due-now));
  }
- const d=inDeck(),k=d.filter(c=>marks[c.id]==='k').length,lr=d.filter(c=>marks[c.id]==='l').length,p=d.length?Math.round(k/d.length*100):0;
- $('dname').textContent=st.deck;$('pct').innerHTML=p+'% <small>known</small>';$('pbar').style.width=p+'%';
- $('ptxt').textContent=`${k} known · ${lr} still learning · ${d.length-k-lr} new · ${d.length} cards`;
- $('m-all').setAttribute('aria-pressed',st.mode==='all');$('m-learn').setAttribute('aria-pressed',st.mode==='learn');
- $('shuffle').setAttribute('aria-pressed',st.shuffle);
- drawBrowse();
+ $('browse').hidden=!st.browse;$('tog').textContent=st.browse?'Hide cards':'All cards';
+ if(st.browse)list();
 }
-function go(n){const l=list();if(!l.length)return;st.i=(st.i+n+l.length)%l.length;st.flip=false;draw()}
-function mark(v){const c=list()[st.i];if(!c)return;marks[c.id]=v;save();st.flip=false;if(!(st.mode==='learn'&&v==='k'))st.i++;if(st.i>=list().length)st.i=0;draw()}
-function flip(){st.flip=!st.flip;draw()}
-
-let lastQ=null;
-function drawBrowse(){
+function rate(r){const c=current();if(!c||!st.shown)return;sr[c.id]=next(c,r);save();st.shown=false;draw()}
+function reveal(){if(current()){st.shown=true;draw()}}
+function list(){
  const q=$('search').value.trim().toLowerCase();
- const sig=q+'|'+JSON.stringify(marks);if(sig===lastQ)return;lastQ=sig;
- const hit=cards.filter(c=>!q||(c.q+' '+c.a).toLowerCase().includes(q));
- const groups=[...new Set(hit.map(c=>c.deck))];
- $('browse').innerHTML=groups.length?groups.map(g=>`<h3>${esc(g)}</h3>`+hit.filter(c=>c.deck===g).map(c=>`<div class="it"><b>${marks[c.id]==='k'?'<span class="dot" title="Known"></span>':''}${esc(c.q)}</b><div>${fmt(c.a)}</div></div>`).join('')).join(''):'<p>No cards match.</p>';
+ const hit=pool().filter(c=>!q||(c.q+' '+c.a).toLowerCase().includes(q));
+ $('list').innerHTML=hit.map(c=>{const s=sr[c.id];return `<div class="it"><b>${esc(c.q)}</b>${fmt(c.a)}<span>${esc(c.deck)}${s?' · next in '+(s.due>Date.now()?span(s.due-Date.now()):'now'):''}</span></div>`}).join('')||'<p class="done">No cards match.</p>';
 }
 
-$('decks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.deck=b.dataset.d;st.i=0;st.flip=false;draw()});
-$('card').addEventListener('click',e=>{if(window.getSelection().toString())return;flip()});
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('again').onclick=()=>mark('l');$('got').onclick=()=>mark('k');
-$('m-all').onclick=()=>{st.mode='all';st.i=0;st.flip=false;draw()};
-$('m-learn').onclick=()=>{st.mode='learn';st.i=0;st.flip=false;draw()};
-$('shuffle').onclick=()=>{st.shuffle=!st.shuffle;st.seed=Math.floor(Math.random()*233280);st.i=0;st.flip=false;draw()};
+$('deck').onchange=e=>{st.deck=e.target.value;st.shown=false;draw()};
+$('card').onclick=()=>{if(!window.getSelection().toString()&&!st.shown)reveal()};
+$('show').onclick=reveal;
+[1,2,3].forEach(r=>$('r'+r).onclick=()=>rate(r));
+$('tog').onclick=()=>{st.browse=!st.browse;draw()};
+$('search').addEventListener('input',list);
 $('reset').onclick=()=>{$('resetq').hidden=false};
 $('resetn').onclick=()=>{$('resetq').hidden=true};
-$('resety').onclick=()=>{inDeck().forEach(c=>delete marks[c.id]);save();$('resetq').hidden=true;st.i=0;draw()};
-$('search').addEventListener('input',drawBrowse);
+$('resety').onclick=()=>{pool().forEach(c=>delete sr[c.id]);save();$('resetq').hidden=true;st.shown=false;draw()};
 document.addEventListener('keydown',e=>{
- if(e.target.matches('input,textarea'))return;
- if(e.key===' '||e.key==='Enter'){if(e.target.matches('button')&&e.target.id!=='card')return;e.preventDefault();flip()}
- else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
- else if(e.key==='1')mark('l');else if(e.key==='2')mark('k');
+ if(e.target.matches('input,select'))return;
+ if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();st.shown?rate(2):reveal()}
+ else if(st.shown&&'123'.includes(e.key)&&e.key)rate(+e.key);
 });
-$('copy').onclick=async()=>{
- const tsv=cards.map(c=>[c.q,c.a.split(' ~ ').join('<br>'),'IFR::'+c.deck.replace(/\s+/g,'_')].map(x=>x.replace(/\t/g,' ')).join('\t')).join('\n');
- try{await navigator.clipboard.writeText(tsv);$('copied').textContent=`Copied ${cards.length} cards as tab-separated text (question, answer, tag). In Anki: paste into a .txt file, then File › Import.`}
- catch(err){$('copied').textContent='Copy was blocked by the browser.'}
-};
-addEventListener('claude:export',e=>e.detail.setRows('#browse',cards.map(c=>({Chapter:c.deck,Question:c.q,Answer:c.a.split(' ~ ').join('; '),Known:marks[c.id]==='k'?'yes':''}))));
-
+setInterval(()=>{if(!st.shown)draw()},30e3);
+addEventListener('claude:export',e=>e.detail.setRows('#list',cards.map(c=>({Chapter:c.deck,Question:c.q,Answer:c.a.split(' ~ ').join('; ')}))));
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>st);
-const start=d=>{if(d&&d.deck&&deckNames.includes(d.deck))Object.assign(st,d);draw()};
+const start=d=>{if(d&&chapters.includes(d.deck))Object.assign(st,d);draw()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>

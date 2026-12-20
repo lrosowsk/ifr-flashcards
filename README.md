@@ -2,11 +2,15 @@
 
 359 flashcards for the FAA instrument rating (airplane): the knowledge test and the checkride oral.
 
-**Use it:** open `index.html` in any browser. Tap a card (or press Space) to flip it, then mark it *Got it* or *Still learning*. Filter by chapter, shuffle, show only cards you don't know yet, or search every card. Your progress is saved in your browser.
+**Use it:** open `index.html` in any browser. Read the question, show the answer, then rate it:
 
-Keyboard: `Space` flip · `←` `→` move · `1` still learning · `2` got it
+- **Again**: you missed it. It comes back in a minute.
+- **Good**: you knew it. It comes back in a day, then at growing intervals (3, 8, 20 days…).
+- **Easy**: it comes back even later.
 
-**Anki:** import `ifr-flashcards-anki.txt` with File › Import. Each card is tagged by chapter (`IFR::Weather`, `IFR::Approaches`, …).
+Cards that are due come first, then new ones. Pick a chapter to focus on, or browse and search every card. Progress is saved in your browser.
+
+Keyboard: `Space` show answer (and Good) · `1` Again · `2` Good · `3` Easy
 
 ## Chapters
 
