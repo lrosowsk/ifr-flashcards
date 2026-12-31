@@ -1,6 +1,6 @@
 # IFR flashcards
 
-359 flashcards for the FAA instrument rating (airplane): the knowledge test and the checkride oral.
+359 flashcards for the FAA instrument rating (airplane): the knowledge test and the checkride oral. Every card is a full question, asked the way an examiner might ask it.
 
 **Use it:** open `index.html` in any browser. Read the question, show the answer, then rate it:
 
@@ -28,7 +28,11 @@ Keyboard: `←` `→` back and next · `Space` show answer (and Good) · `1` Aga
 | Departure and en route: DPs, clearances, reports, holding, lost comms | 42 |
 | Approaches: segments, minimums, circling, VDP/VDA, descent math | 34 |
 | Charts and lighting: chart symbols, approach lights, VGSIs | 19 |
-| Checkride scenarios: oral-exam style "what would you do" questions | 25 |
+| Checkride scenarios: worked "what would you do" situations | 25 |
+
+## Editing cards
+
+Cards are in `index.html`, one per line: `question :: answer :: id`, with ` ~ ` between answer lines. Keep the id when you reword a card, so people don't lose their progress on it. New cards don't need one.
 
 ## Sources and caveats
 
