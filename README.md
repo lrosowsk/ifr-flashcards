@@ -2,17 +2,11 @@
 
 359 flashcards for the FAA instrument rating (airplane): the knowledge test and the checkride oral. Every card is a full question, asked the way an examiner might ask it.
 
-**Use it:** open `index.html` in any browser. Read the question, show the answer, then rate it:
+**Use it:** https://lrosowsk.github.io/ifr-flashcards/, or open `index.html` in any browser.
 
-- **Again**: you missed it. It comes back in a minute.
-- **Good**: you knew it. It comes back in a day, then at growing intervals (3, 8, 20 days…).
-- **Easy**: it comes back even later.
+Tap a card to flip it. Use **Back** and **Next** to move through the deck, **Shuffle** to mix it up, and the menu to pick one chapter. **See all cards** lists and searches everything.
 
-Cards that are due come first, then new ones. Pick a chapter to focus on, or browse and search every card. Progress is saved in your browser.
-
-Use **Back** to return to a card you just rated (and change your rating) and **Next** to skip one.
-
-Keyboard: `←` `→` back and next · `Space` show answer (and Good) · `1` Again · `2` Good · `3` Easy
+Keyboard: `←` `→` back and next · `Space` flip
 
 ## Chapters
 
@@ -32,7 +26,7 @@ Keyboard: `←` `→` back and next · `Space` show answer (and Good) · `1` Aga
 
 ## Editing cards
 
-Cards are in `index.html`, one per line: `question :: answer :: id`, with ` ~ ` between answer lines. Keep the id when you reword a card, so people don't lose their progress on it. New cards don't need one.
+Cards are in `index.html`, one per line: `question :: answer`, with ` ~ ` between answer lines.
 
 ## Sources and caveats
 
